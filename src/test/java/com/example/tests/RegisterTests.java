@@ -1,27 +1,21 @@
 package com.example.tests;
 
-import com.example.framework.core.BaseTest;
-import com.example.framework.pages.RegisterPage;
 import com.example.framework.pages.AccountSuccessPage;
-import com.example.framework.utils.TestDataUtil;
-import com.example.framework.listeners.TestListener;
-import org.testng.annotations.Test;
-import org.testng.annotations.Listeners;
+import com.example.framework.pages.RegisterPage;
+import com.example.framework.utils.TestData;
 import org.testng.Assert;
+import org.testng.annotations.Test;
 
-@Listeners({TestListener.class})
 public class RegisterTests extends BaseTest {
 
     @Test(description = "Positive: Register a new user and verify success heading")
     public void shouldRegisterNewUser() {
-        String email = TestDataUtil.uniqueEmail();
         RegisterPage register = new RegisterPage(driver);
-        register.open()
-                .enterFirstName("Jane")
+        register.enterFirstName("Jane")
                 .enterLastName("Doe")
-                .enterEmail(email)
+                .enterEmail(TestData.VALID_EMAIL)
                 .enterTelephone("5551234567")
-                .enterPassword("Password123!")
+                .enterPassword(TestData.VALID_PASSWORD)
                 .acceptPrivacyPolicy()
                 .submit();
 
@@ -34,27 +28,23 @@ public class RegisterTests extends BaseTest {
 
     @Test(description = "Negative: Attempt to register with existing email")
     public void shouldNotRegisterWithExistingEmail() {
-        String email = "demo@example.com"; // site demo email typical
         RegisterPage register = new RegisterPage(driver);
-        register.open()
-                .enterFirstName("Jane")
+        register.enterFirstName("Jane")
                 .enterLastName("Doe")
-                .enterEmail(email)
+                .enterEmail(TestData.VALID_EMAIL)
                 .enterTelephone("5551234567")
-                .enterPassword("Password123!")
+                .enterPassword(TestData.VALID_PASSWORD)
                 .acceptPrivacyPolicy()
                 .submit();
 
-        String warning = register.getWarning();
-        Assert.assertTrue(warning.toLowerCase().contains("warning") || warning.toLowerCase().contains("already"),
-                "Expected warning about existing email, got: " + warning);
+        Assert.assertTrue(register.getWarning().toLowerCase().contains("warning"),
+                "Expected warning about existing email");
     }
 
     @Test(description = "Negative: Missing mandatory fields should show validation")
     public void shouldShowValidationForMissingFields() {
         RegisterPage register = new RegisterPage(driver);
-        register.open()
-                .enterFirstName("") // empty first name
+        register.enterFirstName("") // empty first name
                 .enterLastName("")  // empty last name
                 .enterEmail("")     // empty
                 .enterTelephone("") // empty
@@ -62,7 +52,7 @@ public class RegisterTests extends BaseTest {
                 .acceptPrivacyPolicy()
                 .submit();
 
-        String warning = register.getWarning();
-        Assert.assertTrue(!warning.isEmpty(), "Expected validation warnings, got none");
+        Assert.assertTrue(register.getWarning().toLowerCase().contains("warning"),
+                "Expected validation warnings");
     }
 }

@@ -1,6 +1,6 @@
 package com.example.tests;
 
-import com.example.framework.core.BaseTest;
+import com.example.tests.BaseTest;
 import com.example.framework.pages.LoginPage;
 import com.example.framework.pages.HeaderComponent;
 import com.example.framework.pages.AccountSuccessPage;
@@ -20,8 +20,7 @@ public class LoginLogoutTests extends BaseTest {
         String password = "password";
 
         LoginPage login = new LoginPage(driver);
-        login.open()
-                .enterEmail(email)
+        login.enterEmail(email)
                 .enterPassword(password)
                 .submit();
 
@@ -44,8 +43,7 @@ public class LoginLogoutTests extends BaseTest {
         String wrongPassword = "wrongPass123";
 
         LoginPage login = new LoginPage(driver);
-        login.open()
-                .enterEmail(email)
+        login.enterEmail(email)
                 .enterPassword(wrongPassword)
                 .submit();
 
@@ -59,8 +57,7 @@ public class LoginLogoutTests extends BaseTest {
         String password = "Password123!";
 
         LoginPage login = new LoginPage(driver);
-        login.open()
-                .enterEmail(email)
+        login.enterEmail(email)
                 .enterPassword(password)
                 .submit();
 
