@@ -1,6 +1,6 @@
 package com.example.tests;
 
-import com.example.framework.core.BaseTest;
+import com.example.tests.BaseTest;
 import com.example.framework.pages.RegisterPage;
 import com.example.framework.pages.LoginPage;
 import com.example.framework.pages.HeaderComponent;
@@ -39,8 +39,7 @@ public class DataDrivenTests extends BaseTest {
             String email = testData.contains("email=") ? extractValue(testData, "email") : "autotest+" + System.currentTimeMillis() + "@example.com";
             String password = testData.contains("password=") ? extractValue(testData, "password") : "Password123!";
             RegisterPage rp = new RegisterPage(driver);
-            rp.open()
-              .enterFirstName(extractOrDefault(testData, "firstName", "Auto"))
+            rp.enterFirstName(extractOrDefault(testData, "firstName", "Auto"))
               .enterLastName(extractOrDefault(testData, "lastName", "Tester"))
               .enterEmail(email)
               .enterTelephone(extractOrDefault(testData, "telephone", "5551234567"))
@@ -56,8 +55,7 @@ public class DataDrivenTests extends BaseTest {
             String email = extractOrDefault(testData, "email", "demo@example.com");
             String password = extractOrDefault(testData, "password", "password");
             LoginPage lp = new LoginPage(driver);
-            lp.open()
-              .enterEmail(email)
+            lp.enterEmail(email)
               .enterPassword(password)
               .submit();
 

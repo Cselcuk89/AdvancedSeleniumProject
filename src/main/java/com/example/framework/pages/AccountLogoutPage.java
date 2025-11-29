@@ -1,19 +1,15 @@
 package com.example.framework.pages;
 
 import com.example.framework.core.BasePage;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.By;
-import java.util.function.Supplier;
-import org.openqa.selenium.WebElement;
 import io.qameta.allure.Step;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
 
-/**
- * AccountLogoutPage: helpers to verify the Account Logout page heading & meta.
- */
 public class AccountLogoutPage extends BasePage {
-    private final Supplier<WebElement> heading = element(By.cssSelector("#content h1"));
-    private final Supplier<WebElement> continueBtn = element(By.cssSelector("a.btn.btn-primary, a.btn"));
-    private final Supplier<WebElement> breadcrumb = element(By.cssSelector(".breadcrumb"));
+
+    private final By heading = By.cssSelector("#content h1");
+    private final By continueBtn = By.cssSelector("a.btn.btn-primary, a.btn");
+    private final By breadcrumb = By.cssSelector(".breadcrumb");
 
     public AccountLogoutPage(WebDriver driver) {
         super(driver);
@@ -21,28 +17,16 @@ public class AccountLogoutPage extends BasePage {
 
     @Step("Get Account Logout page heading")
     public String getHeading() {
-        try {
-            return getText().apply(heading);
-        } catch (Exception e) {
-            return "";
-        }
+        return driver.findElement(heading).getText();
     }
 
     @Step("Click Continue button on Account Logout page")
     public void clickContinue() {
-        try {
-            click().accept(continueBtn);
-        } catch (Exception e) {
-            // ignore if not present
-        }
+        driver.findElement(continueBtn).click();
     }
 
     @Step("Get breadcrumb text")
     public String getBreadcrumb() {
-        try {
-            return getText().apply(breadcrumb);
-        } catch (Exception e) {
-            return "";
-        }
+        return driver.findElement(breadcrumb).getText();
     }
 }
